@@ -12,7 +12,7 @@
   const map = f => 'https://map.naver.com/p/search/' + encodeURIComponent((/^(경기|강원)/.test(f.a) ? '' : '서울 강남구 ') + (f.a.replace(/\(.*?\)/g, '').match(/^.*?(?:로|길)\s*\d+(?:-\d+)?/) || [f.a])[0]);
   const LAW = 'https://jahwalktg.github.io/bokjiro-search/';
   const lawUrl = o => LAW + '#' + Object.entries({ sido: '서울특별시', sgg: '강남구', ...o }).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
-  const law = w => `<div class="box np"><b>받을 수 있는 제도도 함께 보세요</b><p>나라·서울시·강남구의 제도를 나이대와 지역으로 찾아볼 수 있습니다.</p><div class="acts"><a class="btn" href="${lawUrl(w.law)}" target="_blank" rel="noopener">복지제도 찾기 열기</a></div></div>`;
+  const law = w => `<div class="box np"><b>받을 수 있는 제도도 함께 보세요</b><p>나라·서울시·강남구의 제도 가운데 ${esc(w.name)}에게 맞을 만한 것을 미리 골라서 엽니다.</p><div class="acts"><a class="btn" href="${lawUrl(w.law)}" target="_blank" rel="noopener">복지제도 찾기 열기</a></div></div>`;
   const dongTel = d => '02-3423-' + C.tel[d], isDesk = f => C.desk.includes(f.n);
   const memo = f => [f.n + ' — ' + D.svc[f.s][0], f.t && '전화 ' + f.t, f.a && '주소 ' + f.a, isDesk(f) && '통합돌봄 안내창구', f.h && '이용 시간 ' + f.h, f.area, f.hide && '위치는 공개하지 않는 시설', f.check && '※ 확인 필요: ' + f.check].filter(Boolean).join('\n');
 
